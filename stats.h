@@ -7,34 +7,79 @@
  * software. Alex Fosdick and the University of Colorado are not liable for any
  * misuse of this material. 
  *
- *****************************************************************************/
+ * *****************************************************************************/
 /**
- * @file <Add File Name> 
- * @brief <Add Brief Description Here >
+ * @file stats.h 
+ * @brief Header file for statistical analytics functions.
  *
- * <Add Extended Description Here>
+ * This file contains the function prototypes and documentation for 
+ * analyzing an array of unsigned char data items.
  *
- * @author <Add FirsName LastName>
- * @date <Add date >
+ * @author Tran Huynh Hung
+ * @date 2026-05-27
  *
  */
 #ifndef __STATS_H__
 #define __STATS_H__
 
-/* Add Your Declarations and Function Comments here */ 
+/**
+ * @brief Prints the statistics of an array including minimum, maximum, mean, and median.
+ *
+ * @param array Pointer to the array of data
+ * @param length Number of elements in the array
+ */
+void print_statistics(unsigned char *array, unsigned int length);
 
 /**
- * @brief <Add Brief Description of Function Here>
+ * @brief Given an array of data and a length, prints the array to the screen.
  *
- * <Add Extended Description Here>
- *
- * @param <Add InputName> <add description here>
- * @param <Add InputName> <add description here>
- * @param <Add InputName> <add description here>
- * @param <Add InputName> <add description here>
- *
- * @return <Add Return Informaiton here>
+ * @param array Pointer to the array of data to be printed
+ * @param length Number of elements in the array
  */
+void print_array(unsigned char *array, unsigned int length);
 
+/**
+ * @brief Given an array of data and a length, returns the median value.
+ *
+ * @param array Pointer to the array of data
+ * @param length Number of elements in the array
+ * @return unsigned char The median value
+ */
+unsigned char find_median(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Given an array of data and a length, returns the mean.
+ *
+ * @param array Pointer to the array of data
+ * @param length Number of elements in the array
+ * @return unsigned char The mean value
+ */
+unsigned char find_mean(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Given an array of data and a length, returns the maximum value.
+ *
+ * @param array Pointer to the array of data
+ * @param length Number of elements in the array
+ * @return unsigned char The maximum value
+ */
+unsigned char find_maximum(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Given an array of data and a length, returns the minimum value.
+ *
+ * @param array Pointer to the array of data
+ * @param length Number of elements in the array
+ * @return unsigned char The minimum value
+ */
+unsigned char find_minimum(unsigned char *array, unsigned int length);
+
+/**
+ * @brief Given an array of data and a length, sorts the array from largest to smallest.
+ *
+ * @param array Pointer to the array of data
+ * @param length Number of elements in the array
+ */
+void sort_array(unsigned char *array, unsigned int length);
 
 #endif /* __STATS_H__ */

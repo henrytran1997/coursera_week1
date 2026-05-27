@@ -9,13 +9,14 @@
  *
  *****************************************************************************/
 /**
- * @file <Add File Name> 
- * @brief <Add Brief Description Here >
+ * @file stats.c
+ * @brief Implementation of statistical analytics functions.
  *
- * <Add Extended Description Here>
+ * This file contains the function prototypes and documentation for 
+ * analyzing an array of unsigned char data items.
  *
- * @author <Add FirsName LastName>
- * @date <Add date >
+ * @author Tran Huynh Hung
+ * @date 2026-05-27
  *
  */
 
