@@ -38,7 +38,96 @@ void main() {
 
   /* Other Variable Declarations Go Here */
   /* Statistics and Printing Functions Go Here */
-
+  print_statistics(test, SIZE);
 }
 
 /* Add other Implementation File Code Here */
+void print_statistics(unsigned char *array, unsigned int length) 
+{
+    unsigned char min = find_minimum(array, length);
+    unsigned char max = find_maximum(array, length);
+    unsigned char mean = find_mean(array, length);
+    unsigned char median = find_median(array, length);
+
+    printf("========================================\n");
+    printf("           DATASET STATISTICS           \n");
+    printf("========================================\n");
+    printf("Minimum Value : %u\n", min);
+    printf("Maximum Value : %u\n", max);
+    printf("Mean (Average): %u\n", mean);
+    printf("Median Value  : %u\n", median);
+    printf("========================================\n");
+}
+
+void print_array(unsigned char *array, unsigned int length) 
+{
+    for (unsigned int i = 0; i < length; i++) {
+        printf("%3u ", array[i]);
+        if((i + 1) % 10 == 0) printf("\n"); 
+        
+    }
+    printf("\n");
+}
+
+unsigned char find_median(unsigned char *array, unsigned int length) {
+    unsigned char *sorted_array = malloc(length * sizeof(unsigned char));
+    if (sorted_array == NULL) {
+        return 0;
+    }
+    
+    for (unsigned int i = 0; i < length; i++) {
+        sorted_array[i] = array[i];
+    }
+
+    sort_array(sorted_array, length);
+
+    unsigned char median;
+    if (length % 2 == 0) {
+        median = (sorted_array[length / 2 - 1] + sorted_array[length / 2]) / 2;
+    } else {
+        median = sorted_array[length / 2];
+    }
+    
+    free(sorted_array);
+    return median;
+}
+
+unsigned char find_mean(unsigned char *array, unsigned int length) {
+    unsigned int sum = 0;
+    for (unsigned int i = 0; i < length; i++) {
+        sum += array[i];
+    }
+    return (unsigned char)(sum / length);
+}
+
+unsigned char find_maximum(unsigned char *array, unsigned int length) {
+    unsigned char max = array[0];
+    for (unsigned int i = 1; i < length; i++) {
+        if (array[i] > max) {
+            max = array[i];
+        }
+    }
+    return max;
+}
+
+unsigned char find_minimum(unsigned char *array, unsigned int length) {
+    unsigned char min = array[0];
+    for (unsigned int i = 1; i < length; i++) {
+        if (array[i] < min) {
+            min = array[i];
+        }
+    }
+    return min;
+}
+
+void sort_array(unsigned char *array, unsigned int length) {
+    for (unsigned int i = 0; i < length - 1; i++) {
+        for (unsigned int j = 0; j < length - i - 1; j++) {
+            if (array[j] < array[j + 1]) {
+                unsigned char temp = array[j];
+                array[j] = array[j + 1];
+                array[j + 1] = temp;
+            }
+        }
+    }
+}
